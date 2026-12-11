@@ -21,6 +21,11 @@ dev = [
 # code from the repo root, e.g. uv run python -m warmups.hello_llm
 package = false
 
+[tool.uv.workspace]
+members = [
+    "sourcebook",
+]
+
 [tool.ruff]
 line-length = 100
 # The Week 6 notebook in ml-basics/ is exploratory; lint the code you ship.

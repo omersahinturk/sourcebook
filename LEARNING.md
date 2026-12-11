@@ -20,6 +20,16 @@ on attention, go under that week's three lines.
 
 **One thing that broke:**
 
+| Content           | Characters | Tokens | Characters per token |
+|-------------------|-----------:|-------:|---------------------:|
+| English paragraph |        302 |     57 |                  5.3 |
+| Python function   |        570 |    169 |                  3.4 |
+| Turkish paragraph |        288 |     77 |                  3.7 |
+
+Q: Why long chats cost more per turn?
+
+A: Long chats become more expensive because each new request often includes the previous conversation history, so the model has to process those tokens again. As the conversation grows, more tokens are used for context before generating each response, increasing both token usage and the time needed to process the request.
+
 ## Week 2 · v0.2 · Prompts, schemas and tools
 
 **What I built:**
