@@ -18,7 +18,7 @@ on attention, go under that week's three lines.
 
 **One decision + evidence:**
 
-**One thing that broke:**
+**One thing that broke:** CI failed on `uv sync` with "Two workspace members are both named `sourcebook`", because `uv init` had created a nested project and added a workspace entry next to the root project. I found it in the failed run's log (`gh run view --log-failed`) and fixed it by deleting the nested scaffold and the `[tool.uv.workspace]` block.
 
 | Content           | Characters | Tokens | Characters per token |
 |-------------------|-----------:|-------:|---------------------:|
