@@ -53,13 +53,19 @@ Why a model can be confidently wrong?
 The model is trained to produce text that sounds like the internet, not text that is checked to be true. When it doesn't know something, it still generates the most plausible-looking answer in the same confident tone.
 
 Fixes;
-
 Grounding: give the model real sources in the prompt so it answers from facts, not memory.
 Abstaining: let the model say "I don't know" instead of guessing.
 Evals: test the outputs systematically to catch wrong answers before users do.
 
 AI engineering vs ML
 ML engineers train models: they collect data, design networks and tune weights. AI engineers start from a pretrained model someone else already built and turn it into a product with prompts, retrieval, tools and evals. 
+
+Attention
+1. Every token starts as a list of numbers that only knows the word itself, so "bank" is the same for money or a river.
+2. Attention lets each token look at the words before it and grab info from the ones that matter.
+3. So "bank" next to "river" gets updated to mean a riverbank, and the model now understands the context.
+4. At the end, the last token's numbers become a score for every possible next word, and those scores become odds.
+5. Temperature and top-p change those odds when I call the API, and since every token gets processed each time, a longer prompt means more cost and more wait.
 
 ## Week 2 · v0.2 · Prompts, schemas and tools
 
