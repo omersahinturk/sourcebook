@@ -67,6 +67,24 @@ Attention
 4. At the end, the last token's numbers become a score for every possible next word, and those scores become odds.
 5. Temperature and top-p change those odds when I call the API, and since every token gets processed each time, a longer prompt means more cost and more wait.
 
+Two models (Claude models page)
+
+| Models         |Claude Haiku 5.5 (`claude-haiku-5-5`) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| Context window | 1M tokens                            | 1M tokens |
+| Maximum output | 128K tokens                          | 128K tokens |
+| Controls       | Effort: yes (default `medium`). Thinking: adaptive, on by default, can be turned off at high effort or below. Temperature: no, only the default is accepted. | Effort: yes (default `high`). Thinking: adaptive, always on, can't be turned off. Temperature: no, only the default is accepted. |
+
+Sampling and reasoning
+Temperature and top-p
+Temperature: makes the odds sharper or flatter. Low means the model sticks to the safest word, high means it takes more risks.
+Top-p: cuts off the unlikely words. The model only picks from the top words that together add up to p (like 90%) and ignores the rest.
+
+Why reasoning models reject sampling settings
+These models think before they answer, and messing with the odds would mess up the thinking too. So instead of temperature, they give you an effort knob: how hard the model should think. Low effort is faster and cheaper, high effort is slower and smarter.
+
+Why temperature 0 still isn't fully reproducible?
+Even if the model always picks the top word, the math runs on GPUs in big batches with other people's requests. Tiny rounding differences can flip a close call between two words, and once one word changes, everything after it changes too.
+
 ## Week 2 · v0.2 · Prompts, schemas and tools
 
 **What I built:**
