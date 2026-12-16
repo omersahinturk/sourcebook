@@ -1,0 +1,43 @@
+"""Thin Anthropic client: one call, one JSONL log row."""
+
+import json
+import os
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+import anthropic
+from dotenv import load_dotenv
+
+load_dotenv() # copies .env into the environment; a variable already set wins
+MODEL = os.getenv("LLM_MOdel", "claude-haiku-5-5") # set to a current model ID
+LOG = Path("logs/calls.jsonl")
+client = anthropic.Anthropic()
+
+
+def log_call(resp, seconds: float) -> None:
+    row = {
+        "ts": datetime.now(UTC).isoformat(timespec="seconds"),
+        "model": resp.model,
+        "stop_reason": resp.stop_reason,
+        "input_tokens": resp.usage.input_tokens,
+        "output_tokens": resp.usage.output_tokens,
+        "latency_s": round(seconds, 2),
+    }
+    LOG.parent.mkdir(exist_ok=True)
+    with LOG.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
+def ask(prompt: str, max_tokens: int = 400, **options) -> str:
+    start = time.perf_counter()
+    resp = client.messages.create(
+        model=MODEL,
+        max_tokens=max_tokens,
+        messages=[{"role": "user", "content": prompt}],
+        **options,
+    )
+    log_call(resp, time.perf_counter() - start)
+    u = resp.usage
+    print(f"[{resp.stop_reason}] in={u.input_tokens} out={u.output_tokens}")
+    return "".join(b.text for b in resp.content if b.type == "text")
