@@ -1,4 +1,5 @@
 import os
+
 import anthropic
 from dotenv import load_dotenv
 
@@ -14,7 +15,7 @@ def ask(prompt: str, max_tokens: int = 400, **options) -> str:
     print(f"[{resp.stop_reason}] in={u.input_tokens} out={u.output_tokens}")
     return "".join(b.text for b in resp.content if b.type == "text")
 
-q = "In two sentences, what is a context window?" 
+q = "In two sentences, what is a context window?"
 print(ask(q))
 print(ask(q, max_tokens=40))                    # watch stop_reason
-print(ask(q, output_config={"effort": "low"}))  # effort, where supported 
+print(ask(q, output_config={"effort": "low"}))  # effort, where supported
