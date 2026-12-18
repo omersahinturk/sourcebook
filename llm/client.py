@@ -10,12 +10,12 @@ import anthropic
 from dotenv import load_dotenv
 
 load_dotenv() # copies .env into the environment; a variable already set wins
-MODEL = os.getenv("LLM_MOdel", "claude-haiku-5-5") # set to a current model ID
+MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5") # set to a current model ID
 LOG = Path("logs/calls.jsonl")
 client = anthropic.Anthropic()
 
 
-def log_call(resp, seconds: float) -> None:
+def log_call(resp, seconds: float, settings: dict, tag: str | None = None) -> None:
     row = {
         "ts": datetime.now(UTC).isoformat(timespec="seconds"),
         "model": resp.model,
@@ -23,13 +23,15 @@ def log_call(resp, seconds: float) -> None:
         "input_tokens": resp.usage.input_tokens,
         "output_tokens": resp.usage.output_tokens,
         "latency_s": round(seconds, 2),
+        "tag": tag,
+        "settings": settings, # what this request asked for, so a row explains itself
     }
     LOG.parent.mkdir(exist_ok=True)
     with LOG.open("a") as f:
         f.write(json.dumps(row) + "\n")
 
 
-def ask(prompt: str, max_tokens: int = 400, **options) -> str:
+def ask(prompt: str, max_tokens: int = 400, tag: str | None = None, **options) -> str:
     start = time.perf_counter()
     resp = client.messages.create(
         model=MODEL,
@@ -37,7 +39,7 @@ def ask(prompt: str, max_tokens: int = 400, **options) -> str:
         messages=[{"role": "user", "content": prompt}],
         **options,
     )
-    log_call(resp, time.perf_counter() - start)
+    log_call(resp, time.perf_counter() - start, {"max_tokens": max_tokens, **options}, tag)
     u = resp.usage
     print(f"[{resp.stop_reason}] in={u.input_tokens} out={u.output_tokens}")
     return "".join(b.text for b in resp.content if b.type == "text")
