@@ -1,4 +1,4 @@
-"""Thin Anthropic client: one call, one JSONL log row."""
+"""The one place this repo calls a model. Every call adds a row to logs/calls.jsonl."""
 
 import json
 import os
@@ -9,13 +9,13 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
-load_dotenv() # copies .env into the environment; a variable already set wins
-MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5") # set to a current model ID
+load_dotenv()  # copies .env into the environment; a variable already set wins
+MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")  # set to a current model ID
 LOG = Path("logs/calls.jsonl")
-client = anthropic.Anthropic()
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
 
 
-def log_call(resp, seconds: float, settings: dict, tag: str | None = None) -> None:
+def log_call(resp, seconds: float, settings: dict) -> None:
     row = {
         "ts": datetime.now(UTC).isoformat(timespec="seconds"),
         "model": resp.model,
@@ -23,23 +23,29 @@ def log_call(resp, seconds: float, settings: dict, tag: str | None = None) -> No
         "input_tokens": resp.usage.input_tokens,
         "output_tokens": resp.usage.output_tokens,
         "latency_s": round(seconds, 2),
-        "tag": tag,
-        "settings": settings, # what this request asked for, so a row explains itself
+        "settings": settings,  # what this request asked for, so a row explains itself
     }
     LOG.parent.mkdir(exist_ok=True)
     with LOG.open("a") as f:
         f.write(json.dumps(row) + "\n")
 
 
-def ask(prompt: str, max_tokens: int = 400, tag: str | None = None, **options) -> str:
+def chat(messages: list[dict], max_tokens: int = 400, **options) -> str:
+    """Sends a whole conversation: every turn so far, oldest first."""
     start = time.perf_counter()
     resp = client.messages.create(
         model=MODEL,
         max_tokens=max_tokens,
-        messages=[{"role": "user", "content": prompt}],
+        messages=messages,
         **options,
     )
-    log_call(resp, time.perf_counter() - start, {"max_tokens": max_tokens, **options}, tag)
+    settings = {"max_tokens": max_tokens, "messages": len(messages), **options}
+    log_call(resp, time.perf_counter() - start, settings)
     u = resp.usage
     print(f"[{resp.stop_reason}] in={u.input_tokens} out={u.output_tokens}")
     return "".join(b.text for b in resp.content if b.type == "text")
+
+
+def ask(prompt: str, max_tokens: int = 400, **options) -> str:
+    """One question with no history: a conversation of one message."""
+    return chat([{"role": "user", "content": prompt}], max_tokens, **options)
