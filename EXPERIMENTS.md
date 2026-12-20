@@ -43,3 +43,25 @@ Every number below is copied from `logs/calls.jsonl`.
 | 3       |        5 | 193 |  71 | 118 of these 193 were in request 2     |
 
 Input billed over the three requests: 331 tokens.
+
+## Day 8 — System prompt: before and after
+
+**Change:** one-line question ("In two sentences, what is {term}?") → system prompt with role + rules + output format; user message is the bare term.
+**Model:** claude-haiku-5-5 · **Runs:** 5 per term per prompt
+**Inputs:** "context window", token (field-only) · temperature, attention (double meaning). Prompt was tuned on temperature only.
+**Checks (written before running):** topic = reply contains "model" · exactly two sentences · two labelled lines.
+
+### Run 1 — old vs format (template shown, line break not stated)
+<!-- paste: --md --prompts old,format ... -->
+
+### Run 2 — old vs new (one line added: "two lines, each starting with its label")
+<!-- paste: --md --prompts old,new ... -->
+
+### What the runs show
+- Topic: better on ___ of 4 terms (temperature ___→___, attention ___→___), unchanged on the field-only terms (___ and ___). Testing on those two alone would have shown no gain.
+- Two sentences: ___ on all four terms, old and new. Unchanged is a result too.
+- Labels: ___/20 before the line was added, ___/20 after. Recorded as a count, not "fixed": at the earlier rate a clean 20 can also come from luck.
+- Control: the old prompt, unchanged, gave ___ in run 1 and ___ in run 2.
+- Cost: input ___ → ___ tokens per call (about ___×); output ___ → ___.
+
+_5 runs each. Observations, not rates._

@@ -93,6 +93,15 @@ Even if the model always picks the top word, the math runs on GPUs in big batche
 
 **One thing that broke:**
 
+## Day 8 — Prompt tutorial ch. 1–3
+
+- **Ch.1 (structure):** Put what stays the same on every call (instructions) in the system prompt, and only what changes (the input) in the user message. Messages start with `user` and alternate user/assistant.
+  Evidence: hello_llm, old one-line question vs system prompt + bare term: input ___ → ___ tokens per call, user message shrank to just the term.
+- **Ch.2 (clarity):** Every decision the prompt leaves open, the model makes for you, and it makes it the same way each time. State length, format and choices explicitly ("exactly two sentences", "pick one", "no preamble"), and treat a format you only *show* as not yet stated.
+  Evidence: "format" prompt (template shown) labels ___/20; after adding "two lines, each starting with its label" ___/20. Tutorial ex. 2.2: I predicted ___, got ___.
+- **Ch.3 (roles):** A role sets the subject (who's asking, for what), not the length or layout, so those still need rules.
+  Evidence: "temperature", old → role-only: topic ___/5 → ___/5, two sentences ___/5 → ___/5, cut at max_tokens ___/5.
+
 ## Week 3 · v0.3 · RAG
 
 **What I built:**
