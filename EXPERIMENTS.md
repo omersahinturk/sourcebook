@@ -85,3 +85,18 @@ _5 runs each. Observations, not rates._
 Version numbers are one ahead of the lesson: tags were counted as a version.
 
 v8 (second null rule) dropped: the rule was already there.
+
+## Day 9 — reasoning test
+
+- Question: 200,000-token window, 3,400 system, 12 × 9,800 documents, 16,000 reserved → 63000 left (worked out by hand)
+- Model: claude-haiku-5-5 · 5 runs per combination · `max_tokens` 4096 · `uv run python -m warmups.reasoning`
+- Correct = "63000" appears in the reply; number-only = the reply is exactly "63000"
+
+| wording / effort | correct | number-only | output (median) | thinking (median) | seconds (median) |
+| ---------------- | ------- | ----------- | --------------- | ----------------- | ---------------- |
+| plain / low      | 5/5     | 0/5         | 72              | 0                 | 0.89             |
+| plain / high     | 5/5     | 5/5         | 88              | 84                | 0.68             |
+| step / low       | 5/5     | 5/5         | 91              | 87                | 0.76             |
+| step / high      | 5/5     | 5/5         | 102             | 98                | 0.87             |
+
+Accuracy did not separate the four: all 20 replies were right, so on this question neither change made the answer more correct. What changed is whether the model thought at all. Plain/low used 0 thinking tokens and wrote its working into the reply (number-only 0/5); either "Think step by step" or effort high switched thinking on (84–87 tokens) and fixed the format. They look like substitutes, not additions: step/high thought only about 10 tokens more than either alone. An earlier run of the same script gave the same pattern (plain/low number-only 1/5, thinking 0). Seconds differ by less than the spread I'd expect from 5 runs, so I don't read them.
