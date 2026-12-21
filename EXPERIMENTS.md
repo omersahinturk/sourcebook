@@ -65,3 +65,12 @@ Input billed over the three requests: 331 tokens.
 - Cost: input ___ → ___ tokens per call (about ___×); output ___ → ___.
 
 _5 runs each. Observations, not rates._
+
+## Day 9 — extractor prompt versions
+
+5 trial emails × 5 runs = 25 calls per version. Numbers copied from `uv run python -m warmups.try_prompt`.
+
+| version | change | effort | parses | matches | output tokens | thinking | seconds |
+| ------- | ------ | ------ | ------ | ------- | ------------- | -------- | ------- |
+| 1 | minimal first draft | medium | 0/25 | 0/25 | 3222 | 1068 | 23.8 |
+| 2 | added "A program reads your reply, so no code fence and no text before or after the object." | medium | 25/25 | 15/25 | 3140 | 1440 | 23.9 |

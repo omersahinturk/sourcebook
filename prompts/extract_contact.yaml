@@ -1,4 +1,4 @@
-version: 1
+version: 2
 model: claude-haiku-5-5   # the model these runs used; changing it is a change
 effort: medium
 max_tokens: 1024          # thinking counts toward this cap
@@ -10,3 +10,4 @@ system: |
   Rule: return these five fields: name, title, company, email, phone.
 
   Output format: a JSON object with exactly those five keys.
+  A program reads your reply, so no code fence and no text before or after the object.
