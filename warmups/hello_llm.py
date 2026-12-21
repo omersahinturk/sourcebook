@@ -45,11 +45,11 @@ def passed(texts: list[str]) -> dict[str, int]:
 
 
 def old(term: str) -> str:
-    return ask(OLD.format(term=term))
+    return ask(OLD.format(term=term), tag=f"old: {term}")
 
 
 def new(term: str) -> str:
-    return ask(term, system=SYSTEM)
+    return ask(term, system=SYSTEM, tag=f"new: {term}")
 
 
 def run(prompt, term: str) -> dict[str, int]:

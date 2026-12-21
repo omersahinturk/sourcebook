@@ -19,6 +19,6 @@ RUNS = {
 for name, change in RUNS.items():
     print(f"{name:<17}", end="", flush=True)
     try:
-        ask(Q, **change)
+        ask(Q, tag=name, **change)
     except anthropic.BadRequestError as exc:
         print(f"rejected (400): {exc.body['error']['message']}")

@@ -23,6 +23,7 @@ def log_call(resp, seconds: float, settings: dict, tag: str | None = None) -> No
         "input_tokens": resp.usage.input_tokens,
         "output_tokens": resp.usage.output_tokens,
         "latency_s": round(seconds, 2),
+        "truncated": resp.stop_reason == "max_tokens",
         "tag": tag,
         "settings": settings,  # what this request asked for, so a row explains itself
     }
@@ -44,6 +45,8 @@ def chat(messages: list[dict], max_tokens: int = 400, tag: str | None = None, **
     log_call(resp, time.perf_counter() - start, settings, tag)
     u = resp.usage
     print(f"[{resp.stop_reason}] in={u.input_tokens} out={u.output_tokens}")
+    if resp.stop_reason == "max_tokens":
+        print(f"[truncated] cut off at max_tokens={max_tokens}: this is not a full answer")
     return "".join(b.text for b in resp.content if b.type == "text")
 
 

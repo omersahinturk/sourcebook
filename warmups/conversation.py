@@ -11,6 +11,6 @@ QUESTIONS = [
 messages = []
 for q in QUESTIONS:
     messages.append({"role": "user", "content": q})
-    answer = chat(messages)
+    answer = chat(messages, tag="conversation")
     messages.append({"role": "assistant", "content": answer})
     print(answer, end="\n\n")

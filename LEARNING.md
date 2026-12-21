@@ -14,9 +14,9 @@ on attention, go under that week's three lines.
 
 ## Week 1 · v0.1 · How LLMs work, and your first call
 
-**What I built:**
+**What I built:** `llm/client.py`: `ask()` and `chat()` make every model call in the repo and write one row per call to `logs/calls.jsonl` (model, stop reason, tokens, latency, settings, tag). `warmups/experiments.py` runs one prompt eight times, changing one setting each time; the results are in `EXPERIMENTS.md`.
 
-**One decision + evidence:**
+**One decision + evidence:** What should `ask()` do when the reply stops on `max_tokens`? Options: (1) return the text silently, (2) raise an exception, (3) return the text but print a `[truncated]` warning and log `"truncated": true`. I chose 3. Evidence: the `max_tokens 40` run in `logs/calls.jsonl` has `stop_reason: max_tokens` and `output_tokens: 40`, yet `ask()` returned that text like a full answer. Raising would break that run, and `experiments.py` makes it on purpose. The warning keeps the run and flags the row, so I can filter truncated rows later. Side change: every script now passes `tag` (the run name in `experiments.py`, `old: <term>`/`new: <term>` in `hello_llm.py`), so rows are no longer `tag: null`.
 
 **One thing that broke:** 
 CI failed on `uv sync` with "Two workspace members are both named `sourcebook`", because `uv init` had created a nested project and added a workspace entry next to the root project. I found it in the failed run's log (`gh run view --log-failed`) and fixed it by deleting the nested scaffold and the `[tool.uv.workspace]` block.

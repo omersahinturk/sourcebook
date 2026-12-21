@@ -1,3 +1,24 @@
+# Sourcebook
+
+## Run it
+
+Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/omersahinturk/sourcebook.git
+cd sourcebook
+uv sync
+cp .env.example .env    # then paste your ANTHROPIC_API_KEY into .env
+uv run python -m warmups.hello_llm "a context window"
+```
+
+You get five replies to the old prompt and five to the new one for that term,
+then a pass count per check. Every call also adds a row to `logs/calls.jsonl`
+(model, stop reason, tokens, latency, tag). `uv run python -m warmups.experiments`
+makes the eight Week 1 runs in `EXPERIMENTS.md`.
+
+---
+
 # Sourcebook starter
 
 The starting repo for the capstone in the [PixioLab AI Mentor](https://pixiolab.com)
