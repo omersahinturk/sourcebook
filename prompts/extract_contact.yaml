@@ -1,4 +1,4 @@
-version: 6
+version: 7
 model: claude-haiku-5-5   # the model these runs used; changing it is a change
 effort: medium
 max_tokens: 1024          # thinking counts toward this cap
@@ -25,4 +25,12 @@ system: |
   +1 512 555 0147
   </email>
   {"name": "Ines Varga", "title": "Procurement Lead", "company": "Marlowe Foods", "email": "ines.varga@marlowefoods.example", "phone": "+1 512 555 0147"}
+  </example>
+  <example>
+  <email>
+  Got it, I will review this tonight.
+  Mo
+  mo@pinecrestlabs.example
+  </email>
+  {"name": "Mo", "title": null, "company": null, "email": "mo@pinecrestlabs.example", "phone": null}
   </example>
