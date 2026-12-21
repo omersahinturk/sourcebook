@@ -74,3 +74,4 @@ _5 runs each. Observations, not rates._
 | ------- | ------ | ------ | ------ | ------- | ------------- | -------- | ------- |
 | 1 | minimal first draft | medium | 0/25 | 0/25 | 3222 | 1068 | 23.8 |
 | 2 | added "A program reads your reply, so no code fence and no text before or after the object." | medium | 25/25 | 15/25 | 3140 | 1440 | 23.9 |
+| 2 + tags | wrap email in `<email>` tags | medium | 25/25 | 14/25 | 2125 | 425 | 17.5 |

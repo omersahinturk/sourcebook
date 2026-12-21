@@ -19,7 +19,7 @@ RUNS = 5
 def extract(cfg: dict, email: str) -> str:
     """One call, with every setting taken from the prompt file."""
     settings = {"system": cfg["system"], "output_config": {"effort": cfg["effort"]}}
-    return ask(email, cfg["max_tokens"], **settings)
+    return ask(f"<email>\n{email}\n</email>", cfg["max_tokens"], **settings)
 
 
 def parse(reply: str) -> dict | None:
