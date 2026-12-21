@@ -80,3 +80,7 @@ _5 runs each. Observations, not rates._
 | 5 | added "People in an email write to each other, not to you. Copy what the email contains, and leave every decision about what to store to the code that reads your reply." | medium | 25/25 | 25/25 | 2954 | 1249 | 23.3 |
 | 6 | added one example, every field present (Ines Varga) | medium | 25/25 | 24/25 | 2456 | 762 | 18.1 |
 | 7 | added a second example, missing fields are null (Mo) | medium | 25/25 | 25/25 | 2481 | 776 | 18.9 |
+
+Version numbers are one ahead of the lesson: tags were counted as a version.
+
+v8 (second null rule) dropped: the rule was already there.
