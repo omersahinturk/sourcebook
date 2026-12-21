@@ -81,6 +81,8 @@ _5 runs each. Observations, not rates._
 | 6 | added one example, every field present (Ines Varga) | medium | 25/25 | 24/25 | 2456 | 762 | 18.1 |
 | 7 | added a second example, missing fields are null (Mo) | medium | 25/25 | 25/25 | 2481 | 776 | 18.9 |
 | 8 | effort low (not kept): passes the rule (no email below v7 medium), but saves nothing: output 2481 → 2593, thinking 776 → 888, seconds 18.9 → 18.7 | low | 25/25 | 25/25 | 2593 | 888 | 18.7 |
+| 8 (restructure) | same wording regrouped into context, rules, examples, output format at the end; no rule twice. Kept: no email matches less often than v7 | medium | 25/25 | 25/25 | 2719 | 1014 | 23.0 |
+| course file, effort low | the course's version of this file, effort low. Not kept | low | 25/25 | forward 0/5 | 1650 | 0 | 14.7 |
 
 Version numbers are one ahead of the lesson: tags were counted as a version.
 
