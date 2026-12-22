@@ -99,4 +99,5 @@ TRIALS = {
             None,
         ),
     ),
+    "empty": ("", record(None, None, None, None, None)),
 }

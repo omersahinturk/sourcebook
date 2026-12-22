@@ -102,3 +102,11 @@ v8 (second null rule) dropped: the rule was already there.
 | step / high      | 5/5     | 5/5         | 102             | 98                | 0.87             |
 
 Accuracy did not separate the four: all 20 replies were right, so on this question neither change made the answer more correct. What changed is whether the model thought at all. Plain/low used 0 thinking tokens and wrote its working into the reply (number-only 0/5); either "Think step by step" or effort high switched thinking on (84–87 tokens) and fixed the format. They look like substitutes, not additions: step/high thought only about 10 tokens more than either alone. An earlier run of the same script gave the same pattern (plain/low number-only 1/5, thinking 0). Seconds differ by less than the spread I'd expect from 5 runs, so I don't read them.
+
+## Day 10 — schema and structured output
+
+- Model: claude-haiku-5-5 · 5 runs per trial · `uv run python -m warmups.try_prompt`
+
+| change | prompt | trial | result | notes |
+| ------ | ------ | ----- | ------ | ----- |
+| add trial "empty" (email is an empty string, expect five nulls) | v7, effort medium | empty | parses 4/5, matches 4/5 | other five trials 5/5. Not fixed. One raw reply was the five nulls; the failing run was not inspected. input tokens for "empty": 490 |
