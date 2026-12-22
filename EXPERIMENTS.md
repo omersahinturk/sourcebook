@@ -110,3 +110,4 @@ Accuracy did not separate the four: all 20 replies were right, so on this questi
 | change | prompt | trial | result | notes |
 | ------ | ------ | ----- | ------ | ----- |
 | add trial "empty" (email is an empty string, expect five nulls) | v7, effort medium | empty | parses 4/5, matches 4/5 | other five trials 5/5. Not fixed. One raw reply was the five nulls; the failing run was not inspected. input tokens for "empty": 490 |
+| `Contact` Pydantic model; schema sent in `output_config.format` on every call | v7, effort medium | all six | first try: 400 `For 'object' type, 'additionalProperties' must be explicitly set to false`. After `extra="forbid"`: every trial parses 5/5 and matches 5/5, including empty | "empty" input tokens 490 → 986 (+496, the schema). Output 2609 tokens (759 thinking) vs 2896 (1033) the run before |
