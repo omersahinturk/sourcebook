@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 from llm.client import LOG, MODEL, ask
-from warmups.contact import Contact
+from warmups.extract import settings
 from warmups.trial_emails import TRIALS
 
 PROMPT = Path("prompts/extract_contact.yaml")
@@ -19,12 +19,7 @@ RUNS = 5
 
 def extract(cfg: dict, email: str) -> str:
     """One call, with every setting taken from the prompt file."""
-    output_config = {
-        "effort": cfg["effort"],
-        "format": {"type": "json_schema", "schema": Contact.model_json_schema()},
-    }
-    settings = {"system": cfg["system"], "output_config": output_config}
-    return ask(f"<email>\n{email}\n</email>", cfg["max_tokens"], **settings)
+    return ask(f"<email>\n{email}\n</email>", cfg["max_tokens"], **settings(cfg))
 
 
 def parse(reply: str) -> dict | None:

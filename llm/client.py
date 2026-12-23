@@ -32,20 +32,30 @@ def log_call(resp, seconds: float, settings: dict) -> None:
         f.write(json.dumps(row) + "\n")
 
 
-def chat(messages: list[dict], max_tokens: int = 400, **options) -> str:
-    """Sends a whole conversation: every turn so far, oldest first."""
+def send(messages: list[dict], max_tokens: int = 400, **kwargs):
+    """Makes the call, logs it, prints the status line and returns the whole response."""
     start = time.perf_counter()
     resp = client.messages.create(
         model=MODEL,
         max_tokens=max_tokens,
         messages=messages,
-        **options,
+        **kwargs,
     )
-    settings = {"max_tokens": max_tokens, "messages": len(messages), **options}
+    settings = {"max_tokens": max_tokens, "messages": len(messages), **kwargs}
     log_call(resp, time.perf_counter() - start, settings)
     u = resp.usage
     print(f"[{resp.stop_reason}] in={u.input_tokens} out={u.output_tokens}")
+    return resp
+
+
+def text_of(resp) -> str:
+    """The text blocks of a response, joined."""
     return "".join(b.text for b in resp.content if b.type == "text")
+
+
+def chat(messages: list[dict], max_tokens: int = 400, **options) -> str:
+    """Sends a whole conversation: every turn so far, oldest first."""
+    return text_of(send(messages, max_tokens, **options))
 
 
 def ask(prompt: str, max_tokens: int = 400, **options) -> str:
