@@ -112,3 +112,12 @@ Accuracy did not separate the four: all 20 replies were right, so on this questi
 | add trial "empty" (email is an empty string, expect five nulls) | v7, effort medium | empty | parses 4/5, matches 4/5 | other five trials 5/5. Not fixed. One raw reply was the five nulls; the failing run was not inspected. input tokens for "empty": 490 |
 | `Contact` Pydantic model; schema sent in `output_config.format` on every call | v7, effort medium | all six | first try: 400 `For 'object' type, 'additionalProperties' must be explicitly set to false`. After `extra="forbid"`: every trial parses 5/5 and matches 5/5, including empty | "empty" input tokens 490 → 986 (+496, the schema). Output 2609 tokens (759 thinking) vs 2896 (1033) the run before |
 | prompt v9: remove the "A program reads your reply, no code fence, no text around the object" sentence; schema still sent | v9, effort medium | all six | every trial parses 5/5, matches 5/5 | "empty" input tokens 986 → 963 (−23, the removed sentence); output 2576 tokens (726 thinking). Same result as v7 with the sentence: the schema now guarantees the format |
+
+### Day 10 — signatures and the forwarded thread
+
+- `uv run python -m warmups.extract` on five invented signatures. Two values failed the meaning checks (the schema cannot see them), both written to `logs/flags.jsonl`:
+  - `ext-only`: phone `"ext. 4417"`, flagged "4 digits, needs at least 7". The model put an extension in the phone field.
+  - `comma-domain`: email `chidi.mbeki@saltmarshdigital,example`, flagged "needs one @ and a dotted domain". The model copied the comma as written.
+- `nested-thread`: the model returned Carla (C, only quoted), not Bruno (B, author of the forwarded message). Wrong person; not fixed, prompt unchanged.
+- Trial "thread" (the same email, expected: Bruno Costa, his email, the rest null), prompt v9: parses 5/5, **matches 1/5**. Name in the table run: Carla ×4, Bruno ×1 (read from the table's wrong-value counts). A separate run of 5 calls gave Carla 5/5.
+- The failure is not a format failure: every reply parsed, and the schema was satisfied. It is a choice of the wrong person.

@@ -4,6 +4,8 @@ Every person, company and address here is made up. Never paste a real email into
 These are trial inputs: none of them may appear in the prompt file as an example.
 """
 
+from warmups.signatures import SIGNATURES
+
 TIDY = """\
 Thanks, and talk soon.
 
@@ -47,6 +49,8 @@ Best,
 Daniel Okafor
 Staff Engineer, Tidewater Labs
 daniel@tidewaterlabs.example"""
+
+THREAD = SIGNATURES["nested-thread"]  # A forwards B, who quotes C: the contact is B
 
 
 def record(name, title, company, email, phone) -> dict:
@@ -100,4 +104,8 @@ TRIALS = {
         ),
     ),
     "empty": ("", record(None, None, None, None, None)),
+    "thread": (
+        THREAD,
+        record("Bruno Costa", None, None, "bruno.costa@harborpoint.example", None),
+    ),
 }
