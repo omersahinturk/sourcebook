@@ -45,3 +45,11 @@ Can you take a look at what Carla sent last month?
 > carla.nwosu@harborpoint.example
 > +1 646 555 0133""",
 }
+
+# Day 11: names her company, has no phone number. The tool has nothing to add here.
+NO_NUMBER = """\
+Happy to move forward on this.
+
+Farah Haddad
+Head of Procurement, Calloway Textiles
+farah.haddad@calloway.example"""
