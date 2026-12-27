@@ -102,6 +102,16 @@ Even if the model always picks the top word, the math runs on GPUs in big batche
 - **Ch.3 (roles):** A role sets the subject (who's asking, for what), not the length or layout, so those still need rules.
   Evidence: "temperature", old → role-only: topic ___/5 → ___/5, two sentences ___/5 → ___/5, cut at max_tokens ___/5.
 
+  **Day 12: when does my program ask again, and when does it stop?**
+
+| What happens | What my program does |
+|---|---|
+| Server busy or down (429, 5xx), or no answer | Asks again: up to 4 tries, 45 seconds in total |
+| Wrong key, payment, permission or model (401-404) | No retry, and the whole run stops |
+| Something wrong in one request (400) | No retry, skips that email and reads the next one |
+
+Emails that failed are listed at the end, and the next run only reads those.
+
 ## Week 3 · v0.3 · RAG
 
 **What I built:**
