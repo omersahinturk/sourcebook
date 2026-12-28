@@ -11,10 +11,12 @@ import yaml
 from llm.client import send, text_of
 from warmups.contact import Contact
 from warmups.signatures import SIGNATURES
+from warmups.tool_call import TOOL, answer
 
 PROMPT = Path("prompts/extract_contact.yaml")
 FLAGS = Path("logs/flags.jsonl")
 MIN_DIGITS = 7  # a judgment call: fewer digits than this is not a number you can dial
+MAX_ROUNDS = 3  # the model decides when it is done; this decides when you are
 
 
 def settings(cfg: dict) -> dict:
@@ -27,16 +29,34 @@ def settings(cfg: dict) -> dict:
 
 
 class NoRecord(Exception):
-    """The reply holds no whole record: the model refused, or it was cut off."""
+    """No record came back: the model refused, it was cut off, or it never stopped asking for a tool."""
+
+
+def extract_with_calls(cfg: dict, text: str) -> tuple[Contact, list]:
+    """One email in, one validated record out, plus every tool call: (tool, arguments, result)."""
+    messages = [{"role": "user", "content": f"<email>\n{text}\n</email>"}]
+    tools = [{**TOOL, "description": cfg["tool_description"]}]  # the description is a prompt
+    calls = []
+    for _ in range(MAX_ROUNDS):
+        resp = send(messages, cfg["max_tokens"], tools=tools, **settings(cfg))
+        if resp.stop_reason in ("refusal", "max_tokens"):
+            raise NoRecord(resp.stop_reason)  # there is no whole reply to parse
+        if resp.stop_reason != "tool_use":
+            return Contact.model_validate_json(text_of(resp)), calls
+        messages.append({"role": "assistant", "content": resp.content})  # every block, unchanged
+        results = []
+        for block in resp.content:
+            if block.type == "tool_use":
+                result = answer(block)
+                results.append(result)
+                calls.append((block.name, block.input, json.loads(result["content"])))
+        messages.append({"role": "user", "content": results})
+    raise NoRecord(f"still asking for a tool in round {MAX_ROUNDS}")
 
 
 def extract(cfg: dict, text: str) -> Contact:
-    """One email in, one validated record out."""
-    message = {"role": "user", "content": f"<email>\n{text}\n</email>"}
-    resp = send([message], cfg["max_tokens"], **settings(cfg))
-    if resp.stop_reason in ("refusal", "max_tokens"):
-        raise NoRecord(resp.stop_reason)  # there is no whole reply to parse
-    return Contact.model_validate_json(text_of(resp))
+    """Only the record, for programs that don't need the tool calls."""
+    return extract_with_calls(cfg, text)[0]
 
 
 def check(contact: Contact) -> dict[str, str]:

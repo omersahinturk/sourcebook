@@ -112,6 +112,8 @@ Even if the model always picks the top word, the math runs on GPUs in big batche
 
 Emails that failed are listed at the end, and the next run only reads those.
 
+- Day 13: the end-to-end test found a mistake between two pieces. The lookup was right and the check worked, but the check didn't know about my customer list, so a correct company was marked. A row without a mark can still be wrong: in nested-thread, Claude picked Carla instead of Bruno.
+
 ## Week 3 · v0.3 · RAG
 
 **What I built:**

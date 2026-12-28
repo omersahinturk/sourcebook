@@ -79,6 +79,7 @@ def log_call(resp, seconds: float, settings: dict) -> None:
         "thinking_tokens": details.thinking_tokens if details else 0,  # part of output_tokens
         "latency_s": round(seconds, 2),
         "cost_usd": None if cost is None else str(cost),  # a string keeps every digit
+        "tools_called": [b.name for b in resp.content if b.type == "tool_use"],  # empty: no tool
         "settings": settings,  # what this request asked for, so a row explains itself
     }
     LOG.parent.mkdir(exist_ok=True)

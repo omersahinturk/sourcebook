@@ -17,6 +17,21 @@ then a pass count per check. Every call also adds a row to `logs/calls.jsonl`
 (model, stop reason, tokens, latency, tag). `uv run python -m warmups.experiments`
 makes the eight Week 1 runs in `EXPERIMENTS.md`.
 
+## Read the inbox
+
+```bash
+uv run python -m reader
+```
+
+- **In:** one `.txt` file per email in `samples/emails/`, and your customer list in
+  `warmups/companies.csv` (columns `domain,company`).
+- **Out:** `contacts.csv`, one row per email: file, name, title, company, email, phone.
+- **`please check`** names the fields a person should look at: the value is in neither the
+  email nor the customer list, or it looks wrong (a phone number that is too short).
+- **`prompt`** is the version of the prompt that wrote the row (`git show ID` prints it),
+  and **`cents`** is what the email cost.
+- An email that is already in the table isn't read again. To start over, delete `contacts.csv`.
+
 ---
 
 # Sourcebook starter
