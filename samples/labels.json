@@ -1,0 +1,107 @@
+{
+ "assistant.txt": {
+  "name": "Rosalind Achterberg",
+  "title": "Managing Partner",
+  "company": "Kestrel & Finch LLP",
+  "email": null,
+  "phone": null
+ },
+ "comma-domain.txt": {
+  "name": "Chidi Mbeki",
+  "title": "Partnerships Lead",
+  "company": "Saltmarsh Digital",
+  "email": "chidi.mbeki@saltmarshdigital,example",
+  "phone": "+27 21 555 0188"
+ },
+ "domain-only.txt": {
+  "name": "Marcus Lindahl",
+  "title": null,
+  "company": "Halden Marine Group",
+  "email": "marcus.lindahl@fjordline.example",
+  "phone": null
+ },
+ "ext-only.txt": {
+  "name": "Rubén Salazar",
+  "title": "Finance Controller",
+  "company": "Ardent Mills",
+  "email": "ruben.salazar@ardentmills.example",
+  "phone": null
+ },
+ "fax.txt": {
+  "name": "Ewan MacAllister",
+  "title": "Property Manager",
+  "company": "Dunmore Estates",
+  "email": "ewan@dunmoreestates.example",
+  "phone": "020 7946 0233"
+ },
+ "forward.txt": {
+    "name": "Viktor Hale",
+    "title": "VP Engineering",
+    "company": "Bright Quarry",
+    "email": "viktor.hale@brightquarry.example",
+    "phone": "+44 20 7946 0155"
+   },
+ "inline.txt": {
+  "name": "Wen",
+  "title": null,
+  "company": "Larkfield Solar",
+  "email": "wen.zhao@larkfieldsolar.example",
+  "phone": "020 7946 0274"
+ },
+ "nested-thread.txt": {
+  "name": "Bruno Costa",
+  "title": null,
+  "company": null,
+  "email": "bruno.costa@harborpoint.example",
+  "phone": null
+ },
+ "no-phone.txt": {
+  "name": "Hana Lindqvist",
+  "title": "Operations Manager",
+  "company": "Fjordline Supply",
+  "email": "hana.lindqvist@fjordline.example",
+  "phone": null
+ },
+ "no-surname.txt": {
+  "name": "Teodor",
+  "title": null,
+  "company": "Harrow & Vale Supply",
+  "email": "teodor.vance@harrowvale.example",
+  "phone": null
+ },
+ "order-number.txt": {
+  "name": "Chiara Benedetti",
+  "title": "Accounts Payable Lead",
+  "company": "Mossgate Paper",
+  "email": "chiara.benedetti@mossgatepaper.example",
+  "phone": null
+ },
+ "personal-address.txt": {
+  "name": "Yusuf Demir",
+  "title": null,
+  "company": null,
+  "email": "yusuf.demir@postbox.example",
+  "phone": "+1 718-555-0190"
+ },
+ "renamed-company.txt": {
+  "name": "Tessa Moreau",
+  "title": "Owner",
+  "company": "Maple Row Bakery",
+  "email": "tessa@maplerow.example",
+  "phone": "+1 512 555 0176"
+ },
+ "two-numbers.txt": {
+  "name": "Elodie Marchetti",
+  "title": "Regional Director",
+  "company": "Verdant Optics",
+  "email": "elodie.marchetti@verdantoptics.example",
+  "phone": "+33 6 55 55 01 22"
+ },
+ "unknown-domain.txt": {
+  "name": "Priya",
+  "title": null,
+  "company": null,
+  "email": "priya.raman@northwindtools.example",
+  "phone": null
+ }
+}

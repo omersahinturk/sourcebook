@@ -1,0 +1,53 @@
+{
+ "prompt": "25745de0",
+ "emails": 15,
+ "name": 14,
+ "title": 14,
+ "company": 14,
+ "email": 14,
+ "phone": 12,
+ "wrong": [
+  {
+   "file": "ext-only.txt",
+   "field": "phone",
+   "table": "ext. 4417",
+   "label": null
+  },
+  {
+   "file": "nested-thread.txt",
+   "field": "name",
+   "table": "Carla Nwosu",
+   "label": "Bruno Costa"
+  },
+  {
+   "file": "nested-thread.txt",
+   "field": "title",
+   "table": "Head of Legal",
+   "label": null
+  },
+  {
+   "file": "nested-thread.txt",
+   "field": "company",
+   "table": "Harbor Point Insurance",
+   "label": null
+  },
+  {
+   "file": "nested-thread.txt",
+   "field": "email",
+   "table": "carla.nwosu@harborpoint.example",
+   "label": "bruno.costa@harborpoint.example"
+  },
+  {
+   "file": "nested-thread.txt",
+   "field": "phone",
+   "table": "+1 646 555 0133",
+   "label": null
+  },
+  {
+   "file": "two-numbers.txt",
+   "field": "phone",
+   "table": "+33 1 55 55 01 21",
+   "label": "+33 6 55 55 01 22"
+  }
+ ]
+}
