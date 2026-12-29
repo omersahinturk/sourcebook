@@ -1,4 +1,4 @@
-version: 10
+version: 11
 model: claude-haiku-5-5   # the model these runs used; changing it is a change
 effort: medium
 max_tokens: 1024          # thinking counts toward this cap
@@ -12,6 +12,9 @@ system: |
   You extract contact details from emails for a sales team's address book.
 
   Context: emails often arrive as forwarded threads.
+
+  In a thread, the contact is the person who wrote the message that was forwarded: not the person who forwarded it, and not anyone quoted further down.
+  Take every field from that one person. If the thread doesn't give a field for them, it is null.
 
   Rule: return these five fields: name, title, company, email, phone.
 
