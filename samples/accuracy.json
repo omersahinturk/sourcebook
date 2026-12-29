@@ -1,10 +1,29 @@
 {
  "prompt": "9a17805f",
- "emails": 15,
- "name": 15,
- "title": 15,
- "company": 15,
- "email": 15,
- "phone": 15,
- "wrong": []
+ "emails": 20,
+ "name": 20,
+ "title": 20,
+ "company": 19,
+ "email": 19,
+ "phone": 19,
+ "wrong": [
+  {
+   "file": "broken-mobile.txt",
+   "field": "phone",
+   "table": "+1 415 555 0199",
+   "label": "+1 415 555 0126"
+  },
+  {
+   "file": "reply-on-top.txt",
+   "field": "company",
+   "table": null,
+   "label": "Lanternworks"
+  },
+  {
+   "file": "reply-on-top.txt",
+   "field": "email",
+   "table": null,
+   "label": "felix.braun@lanternworks.example"
+  }
+ ]
 }

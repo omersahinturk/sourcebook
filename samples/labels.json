@@ -103,5 +103,40 @@
   "company": null,
   "email": "priya.raman@northwindtools.example",
   "phone": null
- }
+ },
+ "no-signature.txt": {
+    "name": "Dana",
+    "title": null,
+    "company": "Copperline Studio",
+    "email": null,
+    "phone": "737 555 0118"
+   },
+   "call-colleague.txt": {
+    "name": "Marisol Vega",
+    "title": "Operations Lead",
+    "company": "Juniper Freight",
+    "email": "marisol.vega@juniperfreight.example",
+    "phone": null
+   },
+   "new-job.txt": {
+    "name": "Owen Pratt",
+    "title": "Head of Partnerships",
+    "company": "Birchline Tours",
+    "email": "owen@birchline.example",
+    "phone": "+1 646 555 0181"
+   },
+   "broken-mobile.txt": {
+    "name": "Keiko Tanabe",
+    "title": "Buyer",
+    "company": "Alder & Moss",
+    "email": "keiko.tanabe@aldermoss.example",
+    "phone": "+1 415 555 0126"
+   },
+   "reply-on-top.txt": {
+    "name": "Felix",
+    "title": null,
+    "company": "Lanternworks",
+    "email": "felix.braun@lanternworks.example",
+    "phone": null
+   }
 }
