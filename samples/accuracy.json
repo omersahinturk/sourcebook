@@ -1,23 +1,10 @@
 {
- "prompt": "f9d3f2b0",
+ "prompt": "9a17805f",
  "emails": 15,
  "name": 15,
  "title": 15,
  "company": 15,
  "email": 15,
- "phone": 13,
- "wrong": [
-  {
-   "file": "ext-only.txt",
-   "field": "phone",
-   "table": "ext. 4417",
-   "label": null
-  },
-  {
-   "file": "two-numbers.txt",
-   "field": "phone",
-   "table": "+33 1 55 55 01 21",
-   "label": "+33 6 55 55 01 22"
-  }
- ]
+ "phone": 15,
+ "wrong": []
 }
