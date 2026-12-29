@@ -1,18 +1,12 @@
 {
- "prompt": "9a17805f",
+ "prompt": "4acf97cf",
  "emails": 20,
  "name": 20,
  "title": 20,
  "company": 19,
  "email": 19,
- "phone": 19,
+ "phone": 20,
  "wrong": [
-  {
-   "file": "broken-mobile.txt",
-   "field": "phone",
-   "table": "+1 415 555 0199",
-   "label": "+1 415 555 0126"
-  },
   {
    "file": "reply-on-top.txt",
    "field": "company",

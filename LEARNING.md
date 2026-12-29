@@ -114,6 +114,9 @@ Emails that failed are listed at the end, and the next run only reads those.
 
 - Day 13: the end-to-end test found a mistake between two pieces. The lookup was right and the check worked, but the check didn't know about my customer list, so a correct company was marked. A row without a mark can still be wrong: in nested-thread, Claude picked Carla instead of Bruno.
 
+- In `forward.txt` the label was wrong, not Claude: it named Lena, who only forwarded the email.
+- My rule "take the mobile number" broke on an email I hadn't seen: the mobile was out of order. Only new emails showed me that.
+
 ## Week 3 · v0.3 · RAG
 
 **What I built:**
