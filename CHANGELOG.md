@@ -7,6 +7,7 @@ so a reviewer can see how the system grew. Copy the v0.1 block for each new tag.
 
 ### Added
 
+- `data/kubernetes-docs/`: the documents for Week 3. `data/README.md` gives source and license.
 - `reader/`: one command reads every email in `samples/emails/` into `contacts.csv`.
 - `reader/accuracy.py`: compares the table with `samples/labels.json`, field by field.
 - 20 labeled emails. An AI drafted the labels, and I checked them against the emails.
