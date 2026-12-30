@@ -1,0 +1,7 @@
+{
+ "1.txt": {"customer": "Hillside Dental", "item": "DL-210", "quantity": 12},
+ "2.txt": {"customer": "Larch & Lime Studio", "item": null, "quantity": 2},
+ "3.txt": {"customer": "Northgate Library", "item": "OC-115", "quantity": null},
+ "4.txt": {"customer": null, "item": "WB-120", "quantity": 4},
+ "5.txt": {"customer": "Bluebell Accounting", "item": "SD-340", "quantity": 1}
+}
