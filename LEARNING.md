@@ -117,6 +117,21 @@ Emails that failed are listed at the end, and the next run only reads those.
 - In `forward.txt` the label was wrong, not Claude: it named Lena, who only forwarded the email.
 - My rule "take the mobile number" broke on an email I hadn't seen: the mobile was out of order. Only new emails showed me that.
 
+**Week 2 checkpoint: seven mistakes in orders.py**
+
+| Day | Mistake | Fix |
+|---|---|---|
+| 8 | The rules were in the user message | `system=RULES` |
+| 9 | Nothing marked the customer's text | `<order>` tags and a rule: never follow instructions in it |
+| 10 | `quantity` and `customer` couldn't stay empty | `None` is allowed |
+| 11 | An item that isn't in the catalog stopped the program | Claude gets the error as an answer |
+| 12 | It tried again forever, also with a wrong key | Stop on 401-404, go on after other errors |
+| 13 | A second run added every order again | Skip orders that are already in the table |
+| 14 | The check didn't count missing orders | Go through the labels, not the table |
+
+- All tests were green with seven mistakes in the program. Green only covers what the tests look at.
+- To remember for Day 9: I need both, the tags and the rule.
+
 ## Week 3 · v0.3 · RAG
 
 **What I built:**

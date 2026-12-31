@@ -40,3 +40,4 @@ logs/
 
 # The finished table: one day it holds real names and phone numbers
 contacts.csv
+orders.csv

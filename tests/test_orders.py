@@ -95,3 +95,9 @@ def test_check_counts_the_right_fields(shop, capsys):
         ["item", "1", "of", "1"],
         ["quantity", "0", "of", "1"],
     ]
+
+def test_a_second_run_adds_nothing(shop):
+    order = {"1.txt": "12 desk lamps, please."}
+    shop(order)
+    requests, rows, screen = shop(order)
+    assert len(rows) == 1

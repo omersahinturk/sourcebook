@@ -3,6 +3,21 @@
 One entry per tag, newest first. Say what changed and which number it moved,
 so a reviewer can see how the system grew. Copy the v0.1 block for each new tag.
 
+## v0.2.1 · 2026-12-31
+
+### Added
+
+- `warmups/orders.py`: reads orders from emails into `orders.csv`. I reviewed it and fixed seven mistakes, one for each day of Week 2.
+- `tests/test_week2.py`: one or two tests for each of the seven mistakes.
+
+### Measured
+
+- 5 orders, one run: item and quantity 5/5, customer 4/5.
+
+### Known issues
+
+- `4.txt`: the order names no company, so the program writes the person's name (Mateo). The label says the customer should stay empty.
+
 ## v0.2 · 2026-12-29
 
 ### Added
