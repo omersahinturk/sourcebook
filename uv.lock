@@ -580,6 +580,7 @@ dependencies = [
 dev = [
     { name = "pytest" },
     { name = "ruff" },
+    { name = "sourcebook-checks" },
 ]
 
 [package.metadata]
@@ -594,6 +595,15 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.4" },
+    { name = "sourcebook-checks", specifier = ">=0.1.19", index = "https://pixiolab.com/simple" },
+]
+
+[[package]]
+name = "sourcebook-checks"
+version = "0.1.19"
+source = { registry = "https://pixiolab.com/simple" }
+wheels = [
+    { url = "https://pixiolab.com/simple/files/sourcebook_checks-0.1.19-py3-none-any.whl", hash = "sha256:cc813a78bdf55b6960595c983fbefb5ba37fa85107bc5f7e760a7d7ab3eae605" },
 ]
 
 [[package]]

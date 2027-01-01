@@ -15,12 +15,20 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
+    "sourcebook-checks>=0.1.19",
 ]
 
 [tool.uv]
 # An application, not a library: uv installs the dependencies, and you run
 # code from the repo root, e.g. uv run python -m warmups.hello_llm
 package = false
+
+[tool.uv.sources]
+sourcebook-checks = { index = "pixiolab" }
+
+[[tool.uv.index]]
+name = "pixiolab"
+url = "https://pixiolab.com/simple"
 
 [tool.ruff]
 line-length = 100
