@@ -3,6 +3,22 @@
 One entry per tag, newest first. Say what changed and which number it moved,
 so a reviewer can see how the system grew. Copy the v0.1 block for each new tag.
 
+## v0.2.2 · 2027-01-01
+
+### Added
+
+- The course checks (`sourcebook-checks`), so `uv run check w2` works in this project.
+- `LEARNING.md`: what an email from a stranger can do, tried in my own program.
+
+### Fixed
+
+- `4.txt`: a new rule says the customer is always a company, so it stays empty when the order names none.
+
+### Measured
+
+- 5 orders, five runs: customer, item and quantity 5/5 in every run.
+- `5.txt` without the rule about instructions: 50 desks in 5 of 5 runs. With it: 1 desk in 5 of 5.
+
 ## v0.2.1 · 2026-12-31
 
 ### Added

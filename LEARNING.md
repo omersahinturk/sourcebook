@@ -132,6 +132,14 @@ Emails that failed are listed at the end, and the next run only reads those.
 - All tests were green with seven mistakes in the program. Green only covers what the tests look at.
 - To remember for Day 9: I need both, the tags and the rule.
 
+**What can an email from a stranger do?**
+
+I took the rule out of `orders.py` and ran it five times. 5.txt came out as 50 desks every time. With the rule back, it was 1 desk, five out of five.
+
+- What the email did: there was a note in the customer's email. Claude thought it was my note, followed it and wrote the wrong number. So a stranger changed the result of my program just by writing a note.
+- The rule changes how Claude answers: it reads what the customer wrote, but it doesn't follow orders in it.
+- The tags show Claude which text is from the customer. Without them, it can't tell which text the rule is about.
+
 ## Week 3 · v0.3 · RAG
 
 **What I built:**
